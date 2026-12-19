@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Erdős Problem #1015: Monochromatic Clique Packing of 2-Coloured Complete Graphs in Lean 4"
+message: "If you use this formalization, please cite it using the metadata from this file."
+type: software
+license: Apache-2.0
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+repository-code: "https://github.com/TWildberger/erdos-1015-ramsey-clique-packing"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalized mathematics
+  - Ramsey theory
+  - clique packing
+  - Erdos problems
+  - Stefan Burr
+  - Joel Spencer
+abstract: >-
+  Unconditional, sorry-free, native_decide-free, custom-axiom-free stock-Mathlib Lean 4.36.0
+  formalization of Erdős Problem #1015 (Burr, Erdős & Spencer 1975, Trans. Amer. Math. Soc. 209,
+  87-99, matching FormalConjectures/ErdosProblems/1015.lean in google-deepmind/formal-conjectures
+  token-for-token): proving the exact asymptotic remainder formula
+  f(t, n) = R(t, t - 1) - 1 + ((n - (R(t, t - 1) - 1)) mod t) for all t >= 3 and sufficiently
+  large n, together with Erdos1015.erdos_1015.variants.linear, Erdos1015.erdos_1015.variants.root,
+  and Erdos1015.erdos_1015.variants.upper.

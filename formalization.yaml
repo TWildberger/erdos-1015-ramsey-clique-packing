@@ -1,0 +1,137 @@
+version: v0.4
+project:
+  name: 'Erdős Problem #1015: Partitioning 2-Coloured Complete Graphs into Monochromatic Cliques (Burr–Erdős–Spencer Theorem)'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization matching
+    FormalConjectures/ErdosProblems/1015.lean and
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean in
+    google-deepmind/formal-conjectures verbatim on SimpleGraph.graphRamsey,
+    SimpleGraph.classicalRamsey, CanLeave, f, and erdos_1015.answer, and proving all four public
+    theorems with zero sorrys, zero custom axioms, and zero native_decide
+    ([propext, Classical.choice, Quot.sound] only):
+    (1) Erdos1015.erdos_1015 (Burr, Erdős & Spencer 1975, Trans. Amer. Math. Soc. 209, 87-99,
+    Theorem 1: for every t >= 3 and all sufficiently large n,
+    f t n = R(t, t - 1) - 1 + (n - (R(t, t - 1) - 1)) % t), proved via an explicit red-join
+    extremal construction from an (R(t - 1, t) - 1)-vertex Ramsey witness for the lower bound and
+    monochromatic L-reservoir extraction + three-case iterative t-vertex absorption + mod-t
+    congruence reduction for the upper bound;
+    (2) Erdos1015.erdos_1015.variants.linear (disproof of f(t, n) <= C * t for large n via
+    Erdős's 1947 finite double-counting exponential lower bound 2^((t - 1) / 3) <= R(t, t - 1) - 1);
+    (3) Erdos1015.erdos_1015.variants.root (disproof of f(t, n)^(1/t) -> 1 via the same exponential
+    lower bound); and
+    (4) Erdos1015.erdos_1015.variants.upper (Erdős 1971 greedy Ramsey extraction bound
+    f(t, n) <= 1 * 4^t for all t >= 1 and all n, via the Erdős–Szekeres binomial upper bound
+    R(t, t) <= (2t - 2).choose (t - 1) <= 4^t).
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C55'
+  - '05C70'
+  - '68V20'
+sources:
+- title: 'Ramsey theorems for multiple copies of graphs'
+  authors:
+  - Stefan A. Burr
+  - Paul Erdős
+  - Joel H. Spencer
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1090/S0002-9947-1975-0379282-9
+  location: 'Transactions of the American Mathematical Society 209 (1975), 87-99'
+  note: >-
+    Proves that for every t >= 3 and all sufficiently large n, the worst-case number of uncovered
+    vertices when packing vertex-disjoint monochromatic copies of K_t in a 2-edge-coloured K_n is
+    exactly R(t, t - 1) - 1 + (n - (R(t, t - 1) - 1)) mod t (Erdos1015.erdos_1015).
+- title: 'Some unsolved problems in graph theory and combinatorial analysis'
+  authors:
+  - Paul Erdős
+  type: paper
+  relationship: formalizes
+  id: https://www.erdosproblems.com/1015
+  location: 'Combinatorial Mathematics and its Applications (Proc. Conf., Oxford, 1969), Academic Press (1971), 97-109'
+  note: >-
+    Poses Problem #1015 (generalizing Moon 1966 from t = 3 to general t) and observes the greedy
+    upper bound f(t, n) < R(t, t) <= 4^t (Erdos1015.erdos_1015.variants.upper).
+- title: 'Erdős Problem #1015'
+  authors:
+  - Thomas Bloom
+  type: web
+  relationship: formalizes
+  id: https://www.erdosproblems.com/1015
+  location: https://www.erdosproblems.com/1015
+  note: >-
+    Catalog entry recording Erdős's 1971 problem, the 4^t upper bound, the linear and t-th root
+    growth questions, and the Burr–Erdős–Spencer 1975 exact eventual formula.
+- title: 'FormalConjectures/ErdosProblems/1015.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: web
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1015.lean
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1015.lean
+  license: Apache-2.0
+  note: >-
+    Upstream Lean specification mirrored token-for-token in Challenge.lean and Solution.lean.
+status:
+  scope: >-
+    Complete unconditional proofs of Erdos1015.erdos_1015, Erdos1015.erdos_1015.variants.linear,
+    Erdos1015.erdos_1015.variants.root, and Erdos1015.erdos_1015.variants.upper (0 sorrys,
+    0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean and fresh
+      leanchecker replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for verbatim specification alignment with FormalConjectures/ErdosProblems/1015.lean
+    and FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean, non-vacuity of
+    Nat.sInf in classicalRamsey and f, zero sorrys / zero native_decide hygiene, and standard
+    axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Erdos1015
+  statements:
+  - source: 'FormalConjectures/ErdosProblems/1015.lean (Burr–Erdős–Spencer 1975 exact eventual formula)'
+    lean: Erdos1015.erdos_1015
+    module: Solution
+    status: proved
+    note: Proves f t n = R(t, t - 1) - 1 + (n - (R(t, t - 1) - 1)) % t for all t >= 3 and n >= max(R(t, t - 1) - 1, R(L, L)) with L = t * (R(t, t) * t^2 + 1).
+  - source: 'FormalConjectures/ErdosProblems/1015.lean (disproof of linear growth)'
+    lean: Erdos1015.erdos_1015.variants.linear
+    module: Solution
+    status: proved
+    note: 'Refutes existence of C : Real with f(t, n) <= C * t eventually in n for all t >= 1.'
+  - source: 'FormalConjectures/ErdosProblems/1015.lean (disproof of subexponential root growth)'
+    lean: Erdos1015.erdos_1015.variants.root
+    module: Solution
+    status: proved
+    note: Refutes f(t, n)^(1/t) <= 1 + eps eventually in t and n.
+  - source: 'FormalConjectures/ErdosProblems/1015.lean (Erdős 1971 4^t upper bound)'
+    lean: Erdos1015.erdos_1015.variants.upper
+    module: Solution
+    status: proved
+    note: Proves f(t, n) <= 1 * 4^t for all t >= 1 and all n.
+acknowledgements: >-
+  Mathematical credit belongs to John W. Moon (1966), Paul Erdős (1947, 1971), Endre Szekeres
+  (1935), Stefan A. Burr, and Joel H. Spencer (1975). We thank Google DeepMind's Formal Conjectures
+  authors for FormalConjectures/ErdosProblems/1015.lean and the Mathlib community.
